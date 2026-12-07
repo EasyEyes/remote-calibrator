@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Custom colors for the distance and head-rotation nudger: `nudgerBackgroundColorRGBA` and `nudgerTextColorRGBA` options for `.trackDistance()`, and `.setNudgerBackgroundColorRGBA()` and `.setNudgerTextColorRGBA()` to change them at any time.
+
 ### Fixed
 
 - Allow initialization when optional `EE_phraseSource` provenance metadata is absent.

@@ -262,6 +262,8 @@ RemoteCalibrator.prototype.trackDistance = async function (
       desiredDistanceMonitor: false,
       desiredDistanceMonitorCancelable: false,
       desiredDistanceMonitorAllowRecalibrate: true,
+      nudgerBackgroundColorRGBA: undefined, // Nudger background. EasyEyes RGBA with each channel 0 to 1, e.g. '0.94,0.94,0.94,1', or a CSS color string. undefined leaves the current color alone; see setNudgerBackgroundColorRGBA.
+      nudgerTextColorRGBA: undefined, // Nudger text color, same forms; see setNudgerTextColorRGBA.
       nearPoint: true,
       showNearPoint: false,
       control: true, // CONTROL (EasyEyes) or AUTOMATIC (Li et al., 2018)
@@ -316,6 +318,13 @@ RemoteCalibrator.prototype.trackDistance = async function (
   } catch (e) {
     this.viewingDistanceAllowedPreciseBool = false
   }
+
+  // Nudger colors. Only an option that was actually passed changes a color,
+  // so a color set earlier through the setters survives this call.
+  if (options.nudgerBackgroundColorRGBA !== undefined)
+    this.setNudgerBackgroundColorRGBA(options.nudgerBackgroundColorRGBA)
+  if (options.nudgerTextColorRGBA !== undefined)
+    this.setNudgerTextColorRGBA(options.nudgerTextColorRGBA)
 
   /* -------------------------------------------------------------------------- */
 

@@ -180,6 +180,15 @@
   }
 }
 
+// A custom text color is set inline on the nudger (setNudgerTextColorRGBA).
+// Make the message inherit it even where the host page colors p or span.
+.rc-nudger-custom-text #rc-distance-correct {
+  &,
+  * {
+    color: inherit;
+  }
+}
+
 .heading1 {
   font-size: 24pt;
   font-weight: bold;

@@ -3,6 +3,7 @@ import RemoteCalibrator from '../core'
 import { bindKeys, unbindKeys } from '../components/keyBinder'
 import { phrases } from '../i18n/schema'
 import { addButtons } from '../components/buttons'
+import { colorRGBAToCSS } from '../components/colorRGBA'
 import { safeExecuteFunc, sleep } from '../components/utils'
 import { processInlineFormatting } from './markdownInstructionParser'
 
@@ -39,6 +40,12 @@ RemoteCalibrator.prototype._restartViewingDistanceTracking = async function (
     const currentDesired = this._distanceTrackNudging?.distanceDesired
     if (Number.isFinite(currentDesired))
       restartOptions.desiredDistanceCm = currentDesired
+
+    // Likewise the nudger colors: the setters may have changed them since
+    // the original options were captured. With the options undefined the
+    // re-track leaves the current colors alone.
+    restartOptions.nudgerBackgroundColorRGBA = undefined
+    restartOptions.nudgerTextColorRGBA = undefined
 
     // callbackTrack fires on every live tracking frame; the end hook must
     // fire exactly once, on the first frame of the new session.
@@ -336,6 +343,70 @@ RemoteCalibrator.prototype.setDistanceDesired = function (
 }
 
 /* -------------------------------------------------------------------------- */
+/* Nudger colors                                                               */
+/* -------------------------------------------------------------------------- */
+
+// Paint the nudger with the colors from setNudgerBackgroundColorRGBA and
+// setNudgerTextColorRGBA. Without a custom color the background falls back
+// to params.backgroundColor and the text keeps the page's own color.
+const applyNudgerColors = RC => {
+  const b = RC.nudger
+  if (!b) return
+
+  const { background = null, text = null } = RC._nudgerColors ?? {}
+  b.style.background = background ?? RC.params.backgroundColor
+  b.style.color = text ?? ''
+  // The class makes the message inherit the color, see distance.scss.
+  b.classList.toggle('rc-nudger-custom-text', text !== null)
+}
+
+const setNudgerColor = (RC, key, value) => {
+  if (value === null || value === undefined || value === '') {
+    RC._nudgerColors[key] = null
+  } else {
+    const color = colorRGBAToCSS(value)
+    if (color === null)
+      console.warn(`[RC] Ignoring invalid nudger ${key} color:`, value)
+    else RC._nudgerColors[key] = color
+  }
+
+  applyNudgerColors(RC)
+  return RC._nudgerColors[key]
+}
+
+/**
+ * Set the background color of the distance and head-rotation nudger. Takes
+ * effect immediately if the nudger is showing, and stays for later nudges.
+ *
+ * `trackDistance()` calls this with `options.nudgerBackgroundColorRGBA` when
+ * that option is passed.
+ *
+ * @param {string | number[] | null} value EasyEyes RGBA, each channel from
+ *   0 to 1 ('0.94,0.94,0.94,1' or [0.94, 0.94, 0.94, 1]), or any CSS color
+ *   string ('rgba(240, 240, 240, 1)'). null, undefined or '' restores the
+ *   default, `params.backgroundColor`. An invalid value is ignored.
+ * @returns {string | null} The CSS color now in effect, null for the default.
+ */
+RemoteCalibrator.prototype.setNudgerBackgroundColorRGBA = function (value) {
+  return setNudgerColor(this, 'background', value)
+}
+
+/**
+ * Set the text color of the distance and head-rotation nudger. Same value
+ * forms and timing as `setNudgerBackgroundColorRGBA`. The default leaves the
+ * text in the page's own color. The nudger's buttons keep their own colors.
+ *
+ * `trackDistance()` calls this with `options.nudgerTextColorRGBA` when that
+ * option is passed.
+ *
+ * @param {string | number[] | null} value
+ * @returns {string | null} The CSS color now in effect, null for the default.
+ */
+RemoteCalibrator.prototype.setNudgerTextColorRGBA = function (value) {
+  return setNudgerColor(this, 'text', value)
+}
+
+/* -------------------------------------------------------------------------- */
 /* Head rotation (yaw) nudging                                                 */
 /* -------------------------------------------------------------------------- */
 
@@ -505,12 +576,11 @@ RemoteCalibrator.prototype._addNudger = function (inner) {
 
     document.body.classList.add('lock-view')
     document.body.appendChild(b)
-
-    b.style.background = this.params.backgroundColor
   }
 
   if (inner) b.innerHTML = inner
   this._nudger.element = b
+  applyNudgerColors(this)
 
   _blockAllInput(this)
 

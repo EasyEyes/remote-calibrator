@@ -116,3 +116,4 @@ test-exec
 package-lock.json
 
 .cursor
+CLAUDE.md

@@ -137,6 +137,13 @@ class RemoteCalibrator {
       nudgerPaused: false,
     }
 
+    // Distance / head-rotation nudger colors as CSS strings, null = default.
+    // Kept apart from _nudger, which _removeNudger() replaces wholesale.
+    this._nudgerColors = {
+      background: null,
+      text: null,
+    }
+
     this._params = {
       backgroundColor: '#eee',
       videoOpacity: 0.8,

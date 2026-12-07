@@ -305,6 +305,9 @@ Pass `{ value: { viewingDistanceCm, nearPointCm: { x, y }, latencyMs }, timestam
   desiredDistanceMonitor: false,
   desiredDistanceMonitorCancelable: false,
   desiredDistanceMonitorAllowRecalibrate: true,
+  // Nudger colors, see "Nudger" below. undefined leaves the current color alone.
+  nudgerBackgroundColorRGBA: undefined, // e.g., "0.94,0.94,0.94,1"
+  nudgerTextColorRGBA: undefined, // e.g., "0,0,0,1"
   // Head rotation (yaw) correction & nudging
   calibrateDistanceCorrectForHeadRotation: 'none', // 'none' | 'useZ' — how to estimate head yaw to correct the apparent ipdOverWidth
   viewingDistanceAllowedHeadRotationDeg: 180, // When abs(yaw) exceeds this threshold, the nudger tells the participant to face the screen. Default 180 disables the rotation nudger.
@@ -342,6 +345,7 @@ The value returned are the horizontal and vertical offsets, in centimeters, comp
 - (Beta) `.nudgeDistance(cancelable = false, allowRecalibrate = true, { options, callbackStatic, callbackTrack } = distanceTrackingConfig)` If `cancelable` is `true`, then participants can use ESC or click to cancel the nudger. `distanceTrackingConfig` is used to configure a new distance tracking that can be restarted within the nudger. We recommend to start nudger when starting distance tracking using its `desiredDistanceCm` and `desiredDistanceMonitor` options.
 - (Beta) `.nudgeHeadRotation(cancelable = false, { options, callbackStatic, callbackTrack } = distanceTrackingConfig)` Runs automatically inside `trackDistance()` whenever `calibrateDistanceCorrectForHeadRotation` is not `'none'` and `viewingDistanceAllowedHeadRotationDeg < 180`. Displays the `RC_distanceTrackingFaceScreen` title and the `RC_distanceTrackingRotationGuide` message (with `[[N1]]` = `abs(yaw)`, `[[N2]]` = the allowed rotation, and `[[DDD]]` replaced by `RC_left` / `RC_right`) until the participant faces the screen again.
 - `.setDistanceDesired(distanceDesired, [allowedRatio])`
+- `.setNudgerBackgroundColorRGBA(color)` and `.setNudgerTextColorRGBA(color)` Set the background and text colors of the distance and head-rotation nudger. They take effect immediately if the nudger is showing and stay for later nudges. `color` is either an EasyEyes RGBA value with each channel from 0 to 1, as a string (`"0.94,0.94,0.94,1"`) or an array (`[0.94, 0.94, 0.94, 1]`), or any CSS color string (`"rgba(240, 240, 240, 1)"`, `"#eee"`). Pass `null` to restore the default: `params.backgroundColor` for the background, the page's own color for the text. An invalid value is ignored. Both return the CSS color now in effect, or `null` for the default. The `nudgerBackgroundColorRGBA` and `nudgerTextColorRGBA` options of `.trackDistance()` set the same colors.
 - `.pauseNudger()`
 - `.resumeNudger()`
 - `.endNudger()`
