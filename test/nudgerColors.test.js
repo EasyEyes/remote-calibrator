@@ -146,6 +146,24 @@ describe('Nudger colors', function () {
     })
   })
 
+  // The nudger's buttons (RC_distanceTrackingRedo, cancel) must use only the
+  // nudger's two colors. That lives in CSS, which mocha cannot render, so
+  // this pins the rule: no fill, label and outline in the inherited text
+  // color, and an id selector so it outranks the gray fill in buttons.scss.
+  describe('nudger buttons', function () {
+    it('have no fill and take label and outline from the text color', function () {
+      const scss = require('node:fs').readFileSync(
+        require('node:path').join(__dirname, '../src/css/distance.scss'),
+        'utf8',
+      )
+      const m = /#calibration-nudger \.rc-button\s*\{[^}]*/.exec(scss)
+      assert.ok(m, 'button rule found')
+      assert.match(m[0], /background:\s*transparent\s*!important/)
+      assert.match(m[0], /color:\s*inherit\s*!important/)
+      assert.match(m[0], /border:[^;]*solid\s+currentColor\s*!important/)
+    })
+  })
+
   describe('trackDistance options', function () {
     // Drive trackDistance through its reconfigure-only branch, which returns
     // before any camera or calibration work (same stubs as the re-track test

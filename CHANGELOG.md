@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Custom colors for the distance and head-rotation nudger: `nudgerBackgroundColorRGBA` and `nudgerTextColorRGBA` options for `.trackDistance()`, and `.setNudgerBackgroundColorRGBA()` and `.setNudgerTextColorRGBA()` to change them at any time.
 
+### Changed
+
+- The nudger's buttons (recalibrate, cancel) use only the nudger's background and text colors: no fill, with the label and the outline in the text color, instead of white on gray.
+
 ### Fixed
 
 - Allow initialization when optional `EE_phraseSource` provenance metadata is absent.

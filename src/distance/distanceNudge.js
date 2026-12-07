@@ -394,7 +394,8 @@ RemoteCalibrator.prototype.setNudgerBackgroundColorRGBA = function (value) {
 /**
  * Set the text color of the distance and head-rotation nudger. Same value
  * forms and timing as `setNudgerBackgroundColorRGBA`. The default leaves the
- * text in the page's own color. The nudger's buttons keep their own colors.
+ * text in the page's own color. The nudger's buttons have no fill, and draw
+ * their label and outline in this color (distance.scss).
  *
  * `trackDistance()` calls this with `options.nudgerTextColorRGBA` when that
  * option is passed.
