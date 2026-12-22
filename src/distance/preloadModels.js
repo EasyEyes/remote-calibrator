@@ -51,10 +51,7 @@ RemoteCalibrator.prototype.preloadModels = async function ({
   const webgazer = this.gazeTracker.webgazer
   const startedAt = performance.now()
   const sec = t => ((performance.now() - t) / 1000).toFixed(2)
-  console.log(
-    '[RC.preloadModels] Loading:',
-    models.map(m => m.key).join(', '),
-  )
+  console.log('[RC.preloadModels] Loading:', models.map(m => m.key).join(', '))
 
   const loadOne = async model => {
     const t = performance.now()
