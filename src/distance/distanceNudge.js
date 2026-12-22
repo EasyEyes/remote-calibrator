@@ -207,18 +207,21 @@ RemoteCalibrator.prototype.nudgeDistance = function (
             ...buttonConfig,
             custom: {
               callback: restartViewingDistanceTracking,
-              content: phrases.RC_distanceTrackingRedo[this.L],
+              content: getRecalibrateButtonLabel(this.L),
             },
           }
         }
 
-        if (cancelable || allowRecalibrate)
-          addButtons(
+        if (cancelable || allowRecalibrate) {
+          const [buttons, , , recalibrateButton] = addButtons(
             this.L,
             this.nudger,
             buttonConfig,
             this.params.showCancelButton,
           )
+          if (recalibrateButton)
+            addRecalibrateNote(this.L, buttons, recalibrateButton)
+        }
 
         const _update = () => {
           // Defensive: another nudger (e.g. the yaw nudger) may have
@@ -317,6 +320,31 @@ const startCorrecting = RC => {
     document.querySelector('#rc-distance-desired'),
     document.querySelector('#rc-can-use-keypad'),
   ]
+}
+
+// Label of the nudger's small recalibrate button. Hosts that pin phrases
+// from before RC_RecalibrateDistance existed get the English label.
+const getRecalibrateButtonLabel = L =>
+  phrases.RC_RecalibrateDistance?.[L] || '⚠️ Recalibrate Distance'
+
+// Recalibrating mid-session is a last resort: it redoes the current block but
+// cannot fix earlier ones, and leaves the session with two distance
+// calibrations. So the explanation (RC_distanceTrackingRedo) is plain text,
+// not a button, and the only thing to click is the small, dim button after it.
+const addRecalibrateNote = (L, buttons, recalibrateButton) => {
+  buttons.classList.add('rc-nudger-buttons')
+  recalibrateButton.classList.add('rc-nudger-recalibrate-button')
+
+  const text = phrases.RC_distanceTrackingRedo?.[L]
+  if (!text) return null
+
+  const note = document.createElement('span')
+  note.className = 'rc-nudger-recalibrate-note'
+  note.id = 'rc-nudger-recalibrate-note'
+  note.innerHTML = text
+  recalibrateButton.setAttribute('aria-describedby', note.id)
+  buttons.insertBefore(note, recalibrateButton)
+  return note
 }
 
 const getMoveInner = (RC, value, target) => {

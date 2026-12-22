@@ -76,6 +76,7 @@ async function processLanguageSheet() {
         'RC_distanceTrackingIntroStart',
         'RC_distanceTrackingIntroEnd',
         'RC_distanceTrackingRedo',
+        'RC_RecalibrateDistance',
         'RC_distanceTrackingGuide1',
         'RC_distanceTrackingMoveCloser',
         'RC_distanceTrackingMoveFarther',

@@ -146,10 +146,11 @@ describe('Nudger colors', function () {
     })
   })
 
-  // The nudger's buttons (RC_distanceTrackingRedo, cancel) must use only the
-  // nudger's two colors. That lives in CSS, which mocha cannot render, so
-  // this pins the rule: no fill, label and outline in the inherited text
-  // color, and an id selector so it outranks the gray fill in buttons.scss.
+  // The nudger's buttons must use only the nudger's two colors. That lives in
+  // CSS, which mocha cannot render, so this pins the rule: no fill, label and
+  // outline in the inherited text color, and an id selector so it outranks
+  // the gray fill in buttons.scss. (The recalibrate button then overrides the
+  // fill and the outline: see test/nudgerRecalibrateButton.test.js.)
   describe('nudger buttons', function () {
     it('have no fill and take label and outline from the text color', function () {
       const scss = require('node:fs').readFileSync(

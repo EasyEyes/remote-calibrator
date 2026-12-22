@@ -29,6 +29,7 @@ require('./distanceCalibrationAttempt.test')
 require('./cameraSelectionDoneFlag.test')
 require('./nudgerInputBlock.test')
 require('./nudgerColors.test')
+require('./nudgerRecalibrateButton.test')
 require('./escNeverEndsSession.test')
 
 const packageJSON = require('../package.json')

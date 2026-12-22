@@ -203,6 +203,47 @@
   }
 }
 
+// The recalibrate row at the bottom of the distance nudger: the explanation
+// (RC_distanceTrackingRedo) as plain text, then a small button
+// (RC_RecalibrateDistance). Kept quiet on purpose, so that it does not invite
+// a click: recalibrating redoes this block but cannot fix earlier ones.
+#calibration-nudger .rc-nudger-buttons {
+  left: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem 0.75rem;
+
+  .rc-nudger-recalibrate-note {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 140%;
+    text-align: end;
+    color: inherit;
+  }
+}
+
+// Dim gray fill and no outline. The gray is the nudger's text color diluted
+// over its background, so it shows on any pair of nudger colors (a fixed
+// gray would vanish on a gray screen). The first background is the fallback
+// for browsers without color-mix().
+#calibration-nudger .rc-button.rc-nudger-recalibrate-button {
+  flex: 0 0 auto;
+  background: rgba(128, 128, 128, 0.3) !important;
+  background: color-mix(in srgb, currentColor 18%, transparent) !important;
+  border: none !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  line-height: 130% !important;
+  padding: 0.35rem 0.75rem !important;
+  margin: 0 !important;
+  border-radius: 5px !important;
+  white-space: nowrap;
+}
+
 .heading1 {
   font-size: 24pt;
   font-weight: bold;

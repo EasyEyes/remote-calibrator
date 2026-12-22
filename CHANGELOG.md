@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The nudger's buttons (recalibrate, cancel) use only the nudger's background and text colors: no fill, with the label and the outline in the text color, instead of white on gray.
+- The distance nudger no longer puts its recalibration sentence (`RC_distanceTrackingRedo`) inside an outlined button. The sentence is plain text, followed by a small button with a dim gray fill (`RC_RecalibrateDistance`, "⚠️ Recalibrate Distance"), so that recalibrating mid-session is still possible but less inviting.
 
 ### Fixed
 
